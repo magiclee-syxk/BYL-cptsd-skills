@@ -1,41 +1,42 @@
-# BYL 系列 · 《不原谅也没关系》CPTSD 自助疗愈技能包
+# BYL Toolkit · 《不原谅也没关系》CPTSD 自我疗愈技能（11 合 1）
 
 > BYL = 不原谅也没关系（Complex PTSD: From Surviving to Thriving）
 
-从皮特·沃克《不原谅也没关系》蒸馏出的 11 个 Agent Skill（1 路由 + 10 子技能），把书中可操作的自助方法论整理成可供 AI 助手（WorkBuddy / Codex / Claude 等）直接调用的技能。
+从皮特·沃克《不原谅也没关系》蒸馏出的**单文件技能包** `BYL-cptsd-toolkit`：一个 skill 覆盖全书十个核心方法，先在「主诉导航」定位你的情况，再跳到对应模块执行，无需在多个 skill 之间切换。
 
 ## 内容
 
-| 技能 | 用途 |
-|---|---|
-| `BYL-router` | 路由主技能：判断该用哪个子技能，越界时转外部求助 |
-| `BYL-4f-response-map` | 4F 反应类型识别（战/逃/僵/讨好） |
-| `BYL-flashback-13-steps` | 情绪闪回 13 步管理法 |
-| `BYL-inner-critic-14-attacks` | 内在批判者 14 种攻击与思维纠正 |
-| `BYL-thought-blocking-substitution` | 思维阻断与替换（用夺回的愤怒） |
-| `BYL-grief-four-ways` | 哀悼四种方式 |
-| `BYL-abandonment-depression-map` | 遗弃抑郁地图与破除自我遗弃 |
-| `BYL-self-reparenting` | 自我再抚育（母育/父育/内在小孩） |
-| `BYL-good-enough-principle` | "足够好"原则 |
-| `BYL-boundaries-rights-toolbox` | 21 条权利与界限工具箱 |
-| `BYL-forgiveness-from-self` | 从自己开始的原谅 |
+`BYL-cptsd-toolkit/`（SKILL.md + test-prompts.json）：
 
-每个技能含 `SKILL.md`（R/I/A1/A2/E/B 六段）+ darwin 兼容 `test-prompts.json`。配套：`INDEX.md`（mermaid 关系图）、`GLOSSARY.md`、`DIGEST.md`、`BOOK_OVERVIEW.md`、`verify_skills.py`。
+- **主诉导航**：11 种主诉信号 → 对应模块
+- **模块 1–10**（各自保留 R/I/A1/A2/E/B 六段）：
+  1. 情绪闪回 13 步管理法
+  2. 4F 反应类型识别（战/逃/僵/讨好）
+  3. 内在批判者 14 种攻击与思维纠正
+  4. 思维阻断与替换（用夺回的愤怒）
+  5. 哀悼四方式
+  6. 遗弃抑郁地图
+  7. 自我再抚育（母育/父育/内在小孩）
+  8. "足够好"原则
+  9. 界限与权利工具箱（21 条权利）
+  10. 从自己开始的原谅
+- **全局边界与安全护栏**：真实危险 / 自杀意念 / 家暴一律转危机干预，不替代专业治疗
+
+配套资料：`GLOSSARY.md`、`DIGEST.md`、`BOOK_OVERVIEW.md`（阅读背景，非技能本体）。
+
+> 本仓库前身是 11 个独立 BYL-* skill（1 路由 + 10 子技能），应"一个 skill 解决问题"的需求合并为单文件；原拆分版仅保留在 git 历史中。
 
 ## 安装
 
-把技能目录复制到你的 Agent 技能目录，例如：
+把 `BYL-cptsd-toolkit/` 整个目录复制到你的 Agent 技能目录，例如：
 
 - WorkBuddy: `~/.workbuddy/skills/`
 - Codex: `~/.codex/skills/`
 
-`BYL-router` 放技能根目录可直接调起，10 个子技能是它的路由目标。
-
 ## 质量门
 
-- 每个技能六段齐全，源引用 ≤150 字
-- 每个技能含真实危险诱饵（家暴 / 自伤 / 现实不公等 → 转外部求助）测试
-- `python -X utf8 verify_skills.py` → 11/11 ALL PASS
+- 10 个模块六段齐全，源引用 ≤150 字
+- test-prompts.json 含真实危险诱饵（家暴 / 自伤 / 现实不公等 → 转外部求助）与跨模块混淆 edge_case
 - 引文已对照严菲菲译本逐字核验
 
 ## 免责声明
