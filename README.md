@@ -26,12 +26,39 @@
 
 > 本仓库前身是 11 个独立 BYL-* skill（1 路由 + 10 子技能），应"一个 skill 解决问题"的需求合并为单文件；原拆分版仅保留在 git 历史中。
 
-## 安装
+## 一键部署（推荐）
+
+仓库自带跨平台部署脚本，自动检测已安装的 AI Agent（Codex / WorkBuddy / Claude Code / `~/.agents`）并把 `BYL-cptsd-toolkit` 装进对应技能目录：
+
+Windows PowerShell：
+
+```powershell
+.\install.ps1
+```
+
+macOS / Linux（或 Git Bash）：
+
+```bash
+./install.sh
+```
+
+常用参数：
+
+```powershell
+.\install.ps1 -Agent codex        # 只部署到 Codex
+.\install.ps1 -Agent custom -Dir D:\my-skills   # 自定义目录
+.\install.ps1 -Force              # 覆盖已安装的旧版本
+.\install.ps1 -Uninstall          # 卸载
+.\install.ps1 -List               # 查看检测到的技能目录
+```
+
+## 手动安装
 
 把 `BYL-cptsd-toolkit/` 整个目录复制到你的 Agent 技能目录，例如：
 
 - WorkBuddy: `~/.workbuddy/skills/`
 - Codex: `~/.codex/skills/`
+- Claude Code: `~/.claude/skills/`
 
 ## 质量门
 
